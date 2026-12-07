@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La Guarida Ninja: un rincón para fans de las Tortugas Ninja.">
+  <title>La Guarida Ninja | Fans de las Tortugas Ninja</title>
+  <style>
+    :root {
+      --green: #8cff3f;
+      --green-dark: #285b20;
+      --ink: #080d0b;
+      --panel: #111b16;
+      --muted: #b8c7bc;
+      --line: rgba(140,255,63,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: #f4fff5;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(69,150,45,.17), transparent 34rem),
+        linear-gradient(135deg, #050907, #101a14 55%, #050907);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    header {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1.2rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    header::before {
+      content: "忍";
+      position: absolute;
+      font-size: clamp(18rem, 45vw, 40rem);
+      color: rgba(140,255,63,.035);
+      line-height: 1;
+      z-index: 0;
+      transform: rotate(-12deg);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 850px; }
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: .35em;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    h1 {
+      margin: .6rem 0;
+      color: var(--green);
+      text-transform: uppercase;
+      font-size: clamp(3rem, 10vw, 6.8rem);
+      line-height: .9;
+      letter-spacing: -.06em;
+      text-shadow: 0 0 24px rgba(140,255,63,.22);
+    }
+    .subtitle { color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.3rem); }
+    .button {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .9rem 1.35rem;
+      border: 1px solid var(--green);
+      border-radius: 5px;
+      color: #071006;
+      background: var(--green);
+      text-decoration: none;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      transition: .2s;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(140,255,63,.2); }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .4rem;
+      padding: .85rem;
+      background: rgba(5,9,7,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    nav a {
+      color: #eaffea;
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 800;
+      padding: .55rem .8rem;
+      border-radius: 4px;
+    }
+    nav a:hover { color: var(--green); background: rgba(140,255,63,.08); }
+    main { width: min(1100px, 92%); margin: auto; }
+    section { padding: 4.2rem 0; scroll-margin-top: 5rem; }
+    .section-label { color: var(--green); letter-spacing: .22em; font-size: .75rem; font-weight: 900; text-transform: uppercase; }
+    h2 { margin: .45rem 0 1.4rem; font-size: clamp(2rem, 5vw, 3.2rem); }
+    .intro { max-width: 720px; color: var(--muted); line-height: 1.8; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .card {
+      padding: 1.35rem;
+      background: linear-gradient(145deg, rgba(24,39,29,.96), rgba(11,17,13,.96));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: .2s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--green); }
+    .symbol { font-size: 2.7rem; }
+    .card h3 { margin: .6rem 0 .4rem; color: var(--green); font-size: 1.35rem; }
+    .card p { color: var(--muted); line-height: 1.65; margin-bottom: 0; }
+    .villain h3 { color: #ff7777; }
+    .quote {
+      margin: 1rem 0 0;
+      padding: 1.5rem;
+      border-left: 4px solid var(--green);
+      background: rgba(140,255,63,.06);
+      color: #e9f8e9;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+    .quiz-box {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      max-width: 650px;
+    }
+    .quiz-box button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: .55rem 0;
+      padding: .8rem 1rem;
+      color: #f4fff5;
+      background: #1b2a20;
+      border: 1px solid #365b39;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .quiz-box button:hover { border-color: var(--green); }
+    #quiz-result { color: var(--green); font-weight: bold; min-height: 1.5rem; }
+    footer {
+      text-align: center;
+      padding: 2.3rem 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #050907;
+    }
+    footer strong { color: var(--green); }
+  </style>
+</head>
+<body>
+  <header id="inicio">
+    <div class="hero-content">
+      <div class="eyebrow">Un refugio para verdaderos fans</div>
+      <h1>La Guarida<br>Ninja</h1>
+      <p class="subtitle">¡Cowabunga! Entra, conoce a los héroes y descubre el mundo de las Tortugas Ninja.</p>
+      <a class="button" href="#hermanos">Entrar a la guarida</a>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#hermanos">Los hermanos</a>
+    <a href="#aliados">Aliados</a>
+    <a href="#villanos">Villanos</a>
+    <a href="#historia">Historia</a>
+    <a href="#quiz">Trivia</a>
+  </nav>
+
+  <main>
+    <section id="hermanos">
+      <div class="section-label">Los protectores de Nueva York</div>
+      <h2>Los cuatro hermanos</h2>
+      <p class="intro">Cuatro tortugas, cuatro personalidades y un mismo equipo. Cada hermano tiene una habilidad especial que ayuda a mantener unida a la familia.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="symbol">🔵</div>
+          <h3>Leonardo</h3>
+          <p>El líder responsable del equipo. Es disciplinado, valiente y siempre intenta tomar la mejor decisión para sus hermanos.</p>
+        </article>
+        <article class="card">
+          <div class="symbol">🔴</div>
+          <h3>Raphael</h3>
+          <p>El más temperamental y fuerte. Aunque a veces se enoja, protege a su familia con todo su corazón.</p>
+        </article>
+        <article class="card">
+          <div class="symbol">🟣</div>
+          <h3>Donatello</h3>
+          <p>El genio inventor. Usa su inteligencia y creatividad para construir aparatos y resolver problemas.</p>
+        </article>
+        <article class="card">
+          <div class="symbol">🟠</div>
+          <h3>Michelangelo</h3>
+          <p>El bromista del grupo. Le encanta divertirse, comer pizza y levantar el ánimo de sus hermanos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="aliados">
+      <div class="section-label">Amigos de la guarida</div>
+      <h2>Aliados</h2>
+      <div class="cards">
+        <article class="card"><div class="symbol">🐀</div><h3>Splinter</h3><p>Su maestro y figura paterna. Les enseña disciplina, respeto y artes marciales.</p></article>
+        <article class="card"><div class="symbol">🎤</div><h3>April O'Neil</h3><p>Una amiga valiente que ayuda a las tortugas y se enfrenta a los peligros junto a ellas.</p></article>
+        <article class="card"><div class="symbol">🥷</div><h3>Casey Jones</h3><p>Un aliado decidido que combate el crimen y apoya al equipo cuando más lo necesita.</p></article>
+      </div>
+    </section>
+
+    <section id="villanos">
+      <div class="section-label">Peligro en las sombras</div>
+      <h2>Villanos</h2>
+      <div class="cards">
+        <article class="card villain"><div class="symbol">⚔️</div><h3>Shredder</h3><p>Uno de los enemigos más conocidos de las tortugas y líder del Clan del Pie.</p></article>
+        <article class="card villain"><div class="symbol">👾</div><h3>Krang</h3><p>Un peligroso cerebro alienígena que utiliza tecnología avanzada para sus planes.</p></article>
+        <article class="card villain"><div class="symbol">🦏</div><h3>Rocksteady</h3><p>Un villano de gran fuerza que suele trabajar junto a Bebop.</p></article>
+        <article class="card villain"><div class="symbol">🐗</div><h3>Bebop</h3><p>Un enemigo mutante conocido por su aspecto llamativo y sus alocadas misiones.</p></article>
+      </div>
+    </section>
+
+    <section id="historia">
+      <div class="section-label">Conoce sus orígenes</div>
+      <h2>¿Qué son las Tortugas Ninja?</h2>
+      <p class="intro">Las Tortugas Ninja son cuatro hermanos mutantes que viven en las alcantarillas de Nueva York. Bajo la guía de Splinter, aprenden ninjutsu y utilizan sus habilidades para proteger la ciudad. La franquicia nació como un cómic creado por Kevin Eastman y Peter Laird, y después llegó a la televisión, el cine, los videojuegos y muchos otros formatos.</p>
+      <div class="quote">“Un equipo es más fuerte cuando sus integrantes confían y trabajan juntos.”</div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-label">Pon a prueba tus conocimientos</div>
+      <h2>Trivia ninja</h2>
+      <div class="quiz-box">
+        <p><strong>¿Cuál de los cuatro hermanos es conocido por ser el inventor del equipo?</strong></p>
+        <button onclick="answer(false)">Leonardo</button>
+        <button onclick="answer(true)">Donatello</button>
+        <button onclick="answer(false)">Michelangelo</button>
+        <button onclick="answer(false)">Raphael</button>
+        <p id="quiz-result" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>LA GUARIDA NINJA</strong> 🐢🍕</p>
+    <p>Proyecto escolar hecho por fans, para fans.</p>
+    <small>Las Tortugas Ninja y sus personajes pertenecen a sus respectivos titulares. Este sitio es un proyecto de fans sin afiliación oficial.</small>
+  </footer>
+
+  <script>
+    function answer(correct) {
+      const result = document.getElementById('quiz-result');
+      result.textContent = correct
+        ? '¡Correcto! Donatello es el inventor del equipo. 🟣'
+        : '¡Inténtalo otra vez, joven ninja! 🥷';
+    }
+  </script>
+</body>
+</html>
